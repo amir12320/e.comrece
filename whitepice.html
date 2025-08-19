@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>whitepice</title>
+    <style>
+        /* Default Design */
+        .gfg-div {
+
+            /* To make all elements center */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* Default Styling */
+            margin: 20px auto;
+            padding: 30px;
+            font-size: 30px;
+            width: 300px;
+            height: 300px;
+            background-color: darkseagreen;
+            color: black;
+        }
+
+        /* For Desktop View */
+        @media screen and (min-width: 1024px) {
+            nav {}
+        }
+
+        /* For Tablet View */
+        @media screen and (min-device-width: 768px) and (max-device-width: 1024px) {
+            .gfg-div {
+                width: 400px;
+                height: 400px;
+                background-color: orange;
+                color: black;
+            }
+        }
+
+        /* For Mobile Portrait View */
+        @media screen and (max-device-width: 480px) and (orientation: portrait) {
+            .gfg-div {
+                width: 200px;
+                height: 200px;
+                background-color: red;
+                color: #fff;
+            }
+        }
+
+        /* For Mobile Landscape View */
+        @media screen and (max-device-width: 640px) and (orientation: landscape) {
+            .gfg-div {
+                width: 400px;
+                height: 200px;
+                background-color: cyan;
+                color: black;
+            }
+        }
+
+        /* For Mobile Phones Portrait or Landscape View */
+        @media screen and (max-device-width: 640px) {
+            .gfg-div {
+                width: 400px;
+                height: 200px;
+                background-color: chartreuse;
+                color: black;
+            }
+        }
+
+        /* For iPhone 4 Portrait or Landscape View */
+        @media screen and (min-device-width: 320px) and (-webkit-min-device-pixel-ratio: 2) {
+            .gfg-div {
+                width: 400px;
+                height: 400px;
+                background-color: brown;
+                color: black;
+            }
+        }
+
+        /* For iPhone 5 Portrait or Landscape View */
+        @media (device-height: 568px) and (device-width: 320px) and (-webkit-min-device-pixel-ratio: 2) {
+            .gfg-div {
+                width: 400px;
+                height: 400px;
+                background-color: cornflowerblue;
+                color: black;
+            }
+        }
+
+        /* For iPhone 6 and 6 plus Portrait or Landscape View */
+        @media (min-device-height: 667px) and (min-device-width: 375px) and (-webkit-min-device-pixel-ratio: 3) {
+            .gfg-div {
+                width: 400px;
+                height: 400px;
+                background-color: darkgoldenrod;
+                color: black;
+            }
+        }
+
+        ;
+
+        /* starting navigation bar */
+        * {}
+
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav {
+            padding: 10px 20px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logo {
+            color: black;
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+            right: 300px;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            justify-content: center;
+            padding-top: 10px;
+        }
+
+        .menu li a {
+            color: black;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .toggle-btn {
+            font-size: 26px;
+            color: black;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: none;
+        }
+
+        #toggle {
+            display: none;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu button {
+            margin-left: 0px;
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                text-align: center;
+                width: 100%;
+                display: none;
+            }
+
+            .menu li {
+                padding: 10px 10px;
+            }
+
+            #toggle:checked+.menu {
+                display: flex;
+            }
+
+            .toggle-btn {
+                display: block;
+            }
+        }
+
+        /* navimagtion-bar complete */
+        /* strting-Hero-section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .hero-text {
+            flex: 1 1 400px;
+            padding: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .hero-text .btn {
+            display: inline-block;
+            background: #222;
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        .hero-text .btn:hover {
+            background: #555;
+        }
+
+        .slider {
+            flex: 1 1 400px;
+            padding: 20px;
+            overflow: hidden;
+            max-width: 500px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .slides {
+            display: flex;
+            width: 100%;
+            animation: slide 9s infinite;
+        }
+
+        .slides img {
+            width: 100%;
+            height: auto;
+            flex-shrink: 0;
+            object-fit: cover;
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0%);
+            }
+
+            33% {
+                transform: translateX(-100%);
+            }
+
+            66% {
+                transform: translateX(-200%);
+            }
+
+            100% {
+                transform: translateX(0%);
+            }
+        }
+
+        /* Responsive text size */
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2rem;
+                text-align: center;
+            }
+
+            .hero-text p {
+                font-size: 0.95rem;
+                text-align: center;
+            }
+        }
+
+        /* complete Hero section */
+        /* staring compnly logo */
+        .trusted-logos {
+            text-align: center;
+            padding: 40px 20px;
+            background: #f9f9f9;
+        }
+
+        .trusted-logos h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .logo-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 100px;
+        }
+
+        .logo-row img {
+            height: 40px;
+            opacity: 0.6;
+            transition: opacity 0.3s, transform 0.3s;
+            max-width: 120px;
+        }
+
+        .logo-row img:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        /* Optional: adjust size on smaller screens */
+        @media (max-width: 768px) {
+            .logo-row img {
+                height: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-row {
+                gap: 20px;
+            }
+
+            .logo-row img {
+                height: 25px;
+            }
+        }
+
+        /* complete company logo */
+        /* starting templete */
+        .services {
+            max-width: 1180px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .card-start-p {
+            display: flex;
+            padding: 0px 190px;
+            padding-top: 60px;
+
+        }
+
+        /* .services h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        } */
+
+        /* .services p {
+            text-align: center;
+            max-width: 600px;
+            margin: auto;
+            color: #555;
+            margin-bottom: 40px;
+        } */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            /* Always 2 columns */
+            gap: 20px;
+        }
+
+        .card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 20px;
+            /* text-align: center; */
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card img {
+            width: 150px;
+            height: 130px;
+            position: relative;
+            left: 260px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            margin: 15px 0;
+            font-size: 1.2rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .card a {
+            text-decoration: none;
+            color: black;
+            font-size: 14px;
+        }
+
+        /* .card .learn-more {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+            font-size: 0.95rem;
+        } */
+
+        .card .learn-more:hover {
+            text-decoration: underline;
+        }
+
+        /* On very small screens, stack to 1 column */
+        @media (max-width: 500px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-start-p {
+                display: inline;
+                text-align: center;
+            }
+        }
+
+        /* complete hover cards */
+        /* starting flexbox */
+        .cta-section {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f4f4f4;
+            padding: 2rem;
+            border-radius: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-text {
+            max-width: 500px;
+            flex: 1 1 300px;
+        }
+
+        .cta-text h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #000;
+        }
+
+        .cta-text p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #222;
+            color: #fff;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            border-radius: 0.5rem;
+        }
+
+        .cta-image {
+            flex: 1 1 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1rem;
+            height: 240px;
+        }
+
+        .cta-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .cta-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cta-image {
+                margin-top: 1.5rem;
+                justify-content: center;
+            }
+
+            .cta-text p,
+            .cta-text h2 {
+                text-align: center;
+            }
+        }
+
+        /* complete */
+        /* starting study */
+        .case-studies {
+            padding: 50px;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .case-studies-header h2 {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            font-size: 14px;
+            color: #222;
+            margin-bottom: 1.5rem;
+        }
+
+        .case-studies-header h2 span {
+            background: #c4ff6a;
+            /* light green highlight */
+            padding: 1.25rem 0.5rem;
+            border-radius: 1.25rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .case-studies-cards {
+            background: #111;
+            border-radius: 1rem;
+            display: flex;
+            justify-content: space-between;
+            gap: 1px;
+            /* line between cards */
+            flex-wrap: wrap;
+            overflow: hidden;
+        }
+
+        .case-card {
+            flex: 1 1 250px;
+            padding: 1.5rem;
+            color: #eee;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .case-card:not(:last-child) {
+            border-right: 1px solid #333;
+        }
+
+        .case-card p {
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+        }
+
+        .case-card a {
+            color: #c4ff6a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .case-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive: stack columns vertically on small screens */
+        @media (max-width: 768px) {
+            .case-studies-cards {
+                flex-direction: column;
+            }
+
+            .case-card {
+                border-right: none;
+                border-bottom: 1px solid #333;
+            }
+
+            .case-card:last-child {
+                border-bottom: none;
+            }
+        }
+
+        /* complete */
+        /* starting study progress */
+        .process-section {
+            padding: 2rem;
+            max-width: 1220px;
+            margin: auto;
+        }
+
+        .process-header h2 {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            font-size: 1.25rem;
+            color: #222;
+            margin-bottom: 1.5rem;
+        }
+
+        .process-header h2 span {
+            background: #c4ff6a;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .accordion-item {
+            background: #f4f4f4;
+            border-radius: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+
+        .accordion-item.active {
+            background: #c4ff6a;
+        }
+
+        .accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem;
+            width: 100%;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .accordion-number {
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+
+        .accordion-title {
+            flex: 1;
+            margin-left: 1rem;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .accordion-icon {
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .accordion-content {
+            padding: 0 1.25rem 1rem;
+            display: none;
+        }
+
+        .accordion-item.active .accordion-content {
+            display: block;
+        }
+
+        .accordion-content p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .accordion-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .accordion-title {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+
+            .accordion-icon {
+                align-self: flex-end;
+            }
+        }
+
+        /* complete */
+        /* start-team-cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            padding: 1rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Card styles */
+        .card-child {
+            background: #f4f4f4;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            /* text-align: center; */
+            font-weight: 500;
+            color: #222;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-bottom: 5px solid black;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .top picture img {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            top: 30px;
+
+        }
+
+        .center {
+            text-align: center;
+            margin: 16px 0;
+        }
+
+        .center h2 {
+            font-size: 1.4rem;
+        }
+
+        .center p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        hr {
+            margin: 12px 0;
+            border: none;
+            border-top: 1px solid #ccc;
+        }
+
+        .bottom {
+            font-size: 0.9rem;
+            color: #444;
+            text-align: center;
+
+        }
+
+        /* .cards-end-b {
+            max-width: 1160px;
+            margin: auto;
+        } */
+
+        /* .cards-end-b button {
+            background-color: black;
+            border-radius: 5px;
+            text-align: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            width: 200px;
+            height: 40px;
+            float: inline-end;
+        } */
+
+        /* Hover effect */
+        .card-child:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive: stack to 1 column on small screens */
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cards-end-b {
+                text-align: center;
+            }
+        }
+
+        /* complete */
+        /* starting slider pragraph text */
+        /* Slider container */
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            background: #181A1B;
+            padding: 2rem 1rem;
+            border-radius: 1rem;
+            max-width: 1170px;
+            margin: auto;
+            margin-top: 50px;
+        }
+
+        /* Slider track (flex container) */
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        /* slidr heading-pragraph */
+        .slider-heading {
+            display: flex;
+            max-width: 1170px;
+            margin: auto;
+            position: relative;
+            top: 20px;
+        }
+
+        .slider-heading h2 {
+            background-color: #6EEB83;
+            width: max-content;
+
+        }
+
+        .slider-heading p {
+            font-size: 14px;
+            padding-left: 20px;
+        }
+
+        /* Each testimonial card */
+        .testimonial {
+            flex: 0 0 100%;
+            box-sizing: border-box;
+            background: #1F2123;
+            border: 1px solid #6EEB83;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 0 0.5rem;
+            position: relative;
+        }
+
+        /* Triangle pointer */
+        .testimonial::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 2rem;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid #6EEB83;
+        }
+
+        /* Text styling */
+        .testimonial p {
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Author */
+        .author {
+            margin-top: 1rem;
+        }
+
+        .author .name {
+            color: #6EEB83;
+            font-weight: bold;
+            display: block;
+        }
+
+        .author .role {
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1rem;
+            gap: 1rem;
+        }
+
+        .controls button {
+            background: none;
+            border: none;
+            color: #6EEB83;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Dots */
+        .dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dots span {
+            display: block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #555;
+        }
+
+        .dots .active {
+            background: #6EEB83;
+        }
+
+        /* Responsive: show 3, 2, or 1 card */
+        @media (min-width: 1024px) {
+            .testimonial {
+                flex: 0 0 33.3333%;
+            }
+        }
+
+        @media (min-width: 600px) and (max-width: 1023px) {
+            .testimonial {
+                flex: 0 0 50%;
+            }
+        }
+
+        @media (max-width: 599px) {
+            .testimonial {
+                flex: 0 0 100%;
+            }
+
+            .slider-heading {
+                text-align: center;
+            }
+        }
+
+        /* complete slider */
+        /* staring form */
+        .from-heading {
+            max-width: 1170px;
+            margin: auto;
+            position: relative;
+            top: 20px;
+            display: flex;
+        }
+
+        .from-heading h2 {
+            font-weight: 700;
+            background-color: #6EEB83;
+        }
+        .contact-card {
+            display: flex;
+            flex-wrap: wrap;
+            background: #f8f8f8;
+            border-radius: 1rem;
+            padding: 2rem;
+            gap: 2rem;
+            align-items: flex-start;
+            max-width: 1170px;
+            margin: auto;
+            margin-top: 30px;
+        }
+
+        .contact-form {
+            flex: 1 1 300px;
+            min-width: 280px;
+        }
+
+        .form-toggle {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-toggle label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .form-toggle input[type="radio"] {
+            accent-color: #b4ff39;
+            /* bright green */
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        form label {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        form input,
+        form textarea {
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        form button {
+            background: #181a1b;
+            color: #fff;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .contact-decoration {
+            flex: 1 1 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-width: 150px;
+        }
+
+        .star {
+            width: 80px;
+            height: 80px;
+            clip-path: polygon(50% 0%,
+                    61% 35%,
+                    98% 35%,
+                    68% 57%,
+                    79% 91%,
+                    50% 70%,
+                    21% 91%,
+                    32% 57%,
+                    2% 35%,
+                    39% 35%);
+        }
+
+        .star.dark {
+            background: #181a1b;
+        }
+
+        .star.light {
+            background: #b4ff39;
+            position: absolute;
+            bottom: 0;
+            left: 30%;
+        }
+
+        /* Responsive: stack on narrow screens */
+        @media (max-width: 700px) {
+            .contact-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .contact-decoration {
+                order: -1;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- make navigation-bar -->
+    <!-- Navbar -->
+
+    <nav>
+        <div class="nav-container">
+            <div class="logo">MySite</div>
+            <label for="toggle" class="toggle-btn">&#9776;</label>
+        </div>
+        <input type="checkbox" id="toggle" />
+        <ul class="menu">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Use It</a></li>
+            <button>Request a Quote</button>
+        </ul>
+
+    </nav>
+    <!-- /* navimagtion-bar complete */
+        /* starting -Hero section */ -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Navigating the <br> digital landscape for success</h1>
+            <p>Our digital marketing agency helps businesses <br> grow and succeed online through a range of <br>
+                services including SEO, PPC, social media marketing, <br> and content creation.</p>
+            <a href="#" class="btn">Book a consultation</a>
+        </div>
+        <div class="slider">
+            <div class="slides">
+                <img src="Illustration.png" alt="Slide 1">
+                <img src="Illustration.png" alt="Slide 2">
+                <img src="Illustration.png" alt="Slide 3">
+            </div>
+        </div>
+    </section>
+    <!-- complete Hero-sction -->
+    <!-- starting company logo -->
+    <section class="trusted-logos">
+
+        <div class="logo-row">
+            <img src="Company logo.png" alt="Amazon">
+            <img src="Company logo (1).png" alt="Dribbble">
+            <img src="Company logo (2).png" alt="HubSpot">
+            <img src="Company logo (3).png" alt="Notion">
+            <img src="Company logo (4).png" alt="Netflix">
+            <img src="Company logo (5).png" alt="Zoom">
+        </div>
+    </section>
+    <!-- company logo ending -->
+    <!-- stating templete -->
+    <div class="card-start-p">
+        <h2 style="background-color: green; font-weight: 800;">Services</h2>
+        <p style="padding-left: 40px; font-size: 14px;">At our digital marketing agency, we offer a range of services to
+            <br>
+            help businesses
+            grow and succeed online. These services include:
+        </p>
+    </div>
+    <section class="services">
+        <div class="grid">
+            <div class="card" style="background-color: rgba(243,243,243,255);">
+                <h3 style="background-color: rgba(185,255,102,255); width: max-content; font-weight: 700;">Search Engine
+                    <br> Optimization
+                </h3>
+                <img src="tokyo-magnifier-web-search-with-elements 2.png" alt="">
+                <!-- <i class="fa-regular fa-circle-check"></i> -->
+                <a href="#" class="learn-more">Learn more →</a>
+            </div>
+            <div class="card" style="background-color: rgba(185,255,102,255);">
+                <h3 style="background-color: white; width: max-content; font-weight: 700;">Pay-Per-Click <br>
+                    Advertising</h3>
+                <!-- <p>Drive instant traffic with targeted ads on Google, Bing, and social platforms.</p> -->
+                <img src="i1.png" alt="imag1">
+                <a href="#" class="learn-more">Learn more →</a>
+            </div>
+            <div class="card" style="background-color: rgba(25,26,35,255);">
+                <h3 style="background-color: white; width: max-content; font-weight: 700;">Social Media <br> Marketing
+                </h3>
+                <!-- <p>Build your brand and engage your audience on popular social media networks.</p> -->
+                <img src="i2.png" alt="imag2">
+                <a href="#" class="learn-more" style="color: white;">Learn more →</a>
+            </div>
+            <div class="card" style="background-color: rgba(243,243,243,255);">
+                <h3 style="background-color: rgba(185,255,102,255); width: max-content; font-weight: 700;">Email <br>
+                    Marketing</h3>
+                <!-- <p>Stay connected with your customers through personalized email campaigns.</p> -->
+                <img src="i3.png" alt="imag3">
+                <a href="#" class="learn-more">Learn more →</a>
+            </div>
+            <div class="card">
+                <h3 style="background-color: rgba(185,255,102,255); width: max-content; font-weight: 700;">Content <br>
+                    Creation</h3>
+                <!-- <p>Create compelling content that resonates with your target audience.</p> -->
+                <img src="i4.png" alt="imag4">
+                <a href="#" class="learn-more">Learn more →</a>
+            </div>
+            <div class="card" style="background-color: rgba(185,255,102,255);">
+                <h3 style="background-color: white; width: max-content; font-weight: 700;">Analytics and <br> Reporting
+                </h3>
+                <!-- <p>Measure, analyze, and optimize your digital marketing efforts effectively.</p> -->
+                <img src="i5.png" alt="imag5">
+                <a href="#" class="learn-more">Learn more →</a>
+            </div>
+        </div>
+    </section>
+    <!-- complete hover cards -->
+    <!-- starting flx box -->
+    <div class="cta-section">
+        <div class="cta-text">
+            <h2>Let's make things happen</h2>
+            <p>
+                Contact us today to learn more about how our digital marketing services
+                can help your business grow and succeed online.
+            </p>
+            <a href="#" class="cta-button">Get your free proposal</a>
+        </div>
+        <div class="cta-image">
+            <img src="Frame 19.png" alt="Illustration">
+        </div>
+    </div>
+    <!-- complete -->
+    <!-- study -->
+    <section class="case-studies">
+        <div class="case-studies-header">
+            <h2><span>Case Studies</span> Explore Real-Life Examples of Our Proven Digital Marketing <br> Success
+                through Our
+                Case Studies</h2>
+        </div>
+        <div class="case-studies-cards">
+            <div class="case-card">
+                <p>
+                    For a local restaurant, we <br> implemented a targeted PPC <br> campaign that resulted in a 50% <br>
+                    increase in
+                    website traffic and a 25% <br> increase in sales.
+                </p>
+                <a href="#">Learn more →</a>
+            </div>
+            <div class="case-card">
+                <p>
+                    For a B2B software company, we <br> developed an SEO strategy that <br> resulted in a first page
+                    ranking <br> for
+                    key keywords and a 200% <br> increase in organic traffic.
+                </p>
+                <a href="#">Learn more →</a>
+            </div>
+            <div class="case-card">
+                <p>
+                    For a national retail chain, we <br> created a social media <br> marketing campaign that <br>
+                    increased followers
+                    by 25% and <br> generated a 20% increase in <br> online sales.
+                </p>
+                <a href="#">Learn more →</a>
+            </div>
+        </div>
+    </section>
+    <!-- complete -->
+    <!-- start study progresss -->
+    <section class="process-section">
+        <div class="process-header">
+            <h2><span>Our Working Process</span> Step-by-Step Guide to Achieving Your Business Goals</h2>
+        </div>
+        <div class="accordion">
+            <div class="accordion-item active">
+                <button class="accordion-header">
+                    <div class="accordion-number">01</div>
+                    <div class="accordion-title">Consultation</div>
+                    <div class="accordion-icon">−</div>
+                </button>
+                <div class="accordion-content">
+                    <hr>
+                    <p>
+                        During the initial consultation, we will discuss your business goals and objectives, target
+                        audience, and current marketing efforts. This will allow us to understand your needs and tailor
+                        our services to best fit your requirements.
+                    </p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-number">02</div>
+                    <div class="accordion-title">Research and Strategy Development</div>
+                    <div class="accordion-icon">+</div>
+                </button>
+                <div class="accordion-content">
+                    <p>
+                        We analyze your market and competitors and develop a customized strategy to help you reach your
+                        goals effectively.
+                    </p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-number">03</div>
+                    <div class="accordion-title">Implementation</div>
+                    <div class="accordion-icon">+</div>
+                </button>
+                <div class="accordion-content">
+                    <p>
+                        We put your strategy into action, monitor progress, and adjust as needed to maximize results and
+                        ROI.
+                    </p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-number">04</div>
+                    <div class="accordion-title">Monitoring and Optimization</div>
+                    <div class="accordion-icon">+</div>
+                </button>
+                <div class="accordion-content">
+                    <p>
+                        We put your strategy into action, monitor progress, and adjust as needed to maximize results and
+                        ROI.
+                    </p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-number">05</div>
+                    <div class="accordion-title">Reporting and Communication</div>
+                    <div class="accordion-icon">+</div>
+                </button>
+                <div class="accordion-content">
+                    <p>
+                        We put your strategy into action, monitor progress, and adjust as needed to maximize results and
+                        ROI.
+                    </p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <div class="accordion-number">06</div>
+                    <div class="accordion-title">Continual Improvement</div>
+                    <div class="accordion-icon">+</div>
+                </button>
+                <div class="accordion-content">
+                    <p>
+                        We put your strategy into action, monitor progress, and adjust as needed to maximize results and
+                        ROI.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- complete -->
+    <!-- start cards -->
+    <div class="card-start-p">
+        <h2 style="background-color: #c4ff6a; font-weight: 800;">Team</h2>
+        <p style="padding-left: 40px; font-size: 14px;">At our digital marketing agency, we offer a range of services to
+            <br>
+            help businesses
+            grow and succeed online. These services include:
+        </p>
+    </div>
+    <section class="cards-container">
+        <!-- card-child-1 -->
+        <div class="card-child">
+            <div class="top">
+                <img style="width: 80px; height: 80px; position: relative;top: 30px;" src="Picture.png" alt="Logo" />
+                <img src="Social icon.png" alt="Picture" />
+            </div>
+
+            <div class="center">
+                <h2>John Smith</h2>
+                <p>CEO and Founder</p>
+            </div>
+
+            <hr />
+
+            <div class="bottom">
+                <p>10+ years of experience in digital <br> marketing.
+                    Expertise in SEO PPC<br> and content strategy</p>
+            </div>
+        </div>
+        <!-- card-child-2 -->
+        <div class="card-child">
+            <div class="top">
+                <img style="width: 80px; height: 80px; position: relative;top: 30px;" src="Picture (1).png"
+                    alt="Logo" />
+                <img src="Social icon.png" alt="Picture" />
+            </div>
+
+            <div class="center">
+                <h2>Jane Doe</h2>
+                <p>Director of Operations</p>
+            </div>
+
+            <hr />
+
+            <div class="bottom">
+                <p>7+ years of experience in project <br>
+                    management and team leadership. <br>
+                    Strong organizational and <br>
+                    communication skills</p>
+            </div>
+        </div>
+        <!-- card-child-3 -->
+        <div class="card-child">
+            <div class="top">
+                <img style="width: 80px; height: 80px; position: relative;top: 30px;" src="Picture (2).png"
+                    alt="Logo" />
+                <img src="Social icon.png" alt="Picture" />
+            </div>
+
+            <div class="center">
+                <h2>Michael Brown</h2>
+                <p>Senior SEO Specialist</p>
+            </div>
+
+            <hr />
+
+            <div class="bottom">
+                <p>5+ years of experience in SEO and <br>
+                    content creation. Proficient in <br> keyword research and on-page
+                    <br> optimization
+                </p>
+            </div>
+        </div>
+        <!-- card-child-4 -->
+        <div class="card-child">
+            <div class="top">
+                <img style="width: 80px; height: 80px; position: relative;top: 30px;" src="Mask group.png" alt="Logo" />
+                <img src="Social icon.png" alt="Picture" />
+            </div>
+
+            <div class="center">
+                <h2>Emily Johnson</h2>
+                <p>PPC Manager</p>
+            </div>
+
+            <hr />
+
+            <div class="bottom">
+                <p>3+ years of experience in paid <br> search
+                    advertising. Skilled in <br> campaign management
+                    and <br> performance analysis</p>
+            </div>
+        </div>
+        <!-- card-child-5 -->
+        <div class="card-child">
+            <div class="top">
+                <img style="width: 80px; height: 80px; position: relative;top: 30px;" src="Picture (3).png"
+                    alt="Logo" />
+                <img src="Social icon.png" alt="Picture" />
+            </div>
+
+            <div class="center">
+                <h2>Brian Williams</h2>
+                <p>Social Media Specialist</p>
+            </div>
+
+            <hr />
+
+            <div class="bottom">
+                <p>4+ years of experience in social <br> media marketing. Proficient in <br> creating
+                    and scheduling content, <br>
+                    analyzing metrics, and building <br> engagement</p>
+            </div>
+        </div>
+        <!-- card-child-6 -->
+        <div class="card-child">
+            <div class="top">
+                <img style="width: 80px; height: 80px; position: relative;top: 30px;" src="Picture (4).png"
+                    alt="Logo" />
+                <img src="Social icon.png" alt="Picture" />
+            </div>
+
+            <div class="center">
+                <h2>Sarah Kim</h2>
+                <p>Content Creator</p>
+            </div>
+
+            <hr />
+
+            <div class="bottom">
+                2+ years of experience in writing <br> and editing <br>
+                Skilled in creating compelling, SEO <br>optimized content for various <br> industries
+            </div>
+        </div>
+    </section>
+    <!-- <div class="cards-end-b">
+        <button>see all team </button>
+    </div> -->
+    <!-- complete team cards -->
+    <!-- starting slider pragraph text  -->
+    <div class="slider-heading">
+        <h2>Testimonials</h2>
+        <p>Hear from Our Satisfied Clients: Read Our Testimonials <br> to Learn More about Our Digital Marketing
+            Services</p>
+    </div>
+    <div class="slider-container">
+
+        <div class="slider-track">
+            <div class="testimonial">
+                <p>"We have been working with Positivus for the past year and seen a significant increase in website
+                    traffic and leads as a result of their efforts. Highly recommend!"</p>
+                <div class="author">
+                    <span class="name">John Smith</span>
+                    <span class="role">Marketing Director at XYZ Corp</span>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>"Their team is professional, responsive, and truly cares about the success of our business. They have
+                    been invaluable to our growth."</p>
+                <div class="author">
+                    <span class="name">Jane Doe</span>
+                    <span class="role">Head of Marketing at ABC Inc</span>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>"Working with Positivus has been a game-changer for us. We saw our leads double within months."</p>
+                <div class="author">
+                    <span class="name">Robert Lee</span>
+                    <span class="role">CEO at LMN Ltd</span>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>"The results speak for themselves. Our online presence has never been stronger."</p>
+                <div class="author">
+                    <span class="name">Emily White</span>
+                    <span class="role">CMO at QRS Group</span>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>"The results speak for themselves. Our online presence has never been stronger."</p>
+                <div class="author">
+                    <span class="name">Emily White</span>
+                    <span class="role">CMO at QRS Group</span>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>"The results speak for themselves. Our online presence has never been stronger."</p>
+                <div class="author">
+                    <span class="name">Emily White</span>
+                    <span class="role">CMO at QRS Group</span>
+                </div>
+            </div>
+        </div>
+        <div class="controls">
+            <button class="prev">◀</button>
+            <div class="dots"></div>
+            <button class="next">▶</button>
+        </div>
+    </div>
+    <!-- slidr complete  -->
+    <!-- staring from -->
+    <div class="from-heading">
+        <h2>Contact Us</h2>
+        <p>connect with Us: Let's Discuss Your <br>Digital Marketing Needs</p>
+    </div>
+    <div class="contact-card">
+        <div class="contact-form">
+            <div class="form-toggle">
+                <label>
+                    <input type="radio" name="contactType" checked>
+                    Say Hi
+                </label>
+                <label>
+                    <input type="radio" name="contactType">
+                    Get a Quote
+                </label>
+            </div>
+            <form>
+                <label>
+                    Name
+                    <input type="text" placeholder="Name">
+                </label>
+                <label>
+                    Email*
+                    <input type="email" placeholder="Email">
+                </label>
+                <label>
+                    Message*
+                    <textarea placeholder="Message"></textarea>
+                </label>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+        <div class="contact-decoration">
+            <!-- You can use SVGs or images here -->
+            <!-- <div class="star dark">
+                <img src="qq.png" alt="">
+            </div>
+            <div class="star light"></div> -->
+            <img src="qq.png" alt="">
+        </div>
+    </div>>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+        const accordionHeaders = document.querySelectorAll(".accordion-header");
+
+        accordionHeaders.forEach(header => {
+            header.addEventListener("click", () => {
+                const item = header.parentElement;
+                const isActive = item.classList.contains("active");
+
+                document.querySelectorAll(".accordion-item").forEach(i => {
+                    i.classList.remove("active");
+                    i.querySelector(".accordion-icon").textContent = "+";
+                });
+
+                if (!isActive) {
+                    item.classList.add("active");
+                    item.querySelector(".accordion-icon").textContent = "−";
+                }
+            });
+        });
+        // /////////////////////////////////
+
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const track = document.querySelector(".slider-track");
+            const prevButton = document.querySelector(".prev");
+            const nextButton = document.querySelector(".next");
+            const dotsContainer = document.querySelector(".dots");
+            const slides = Array.from(track.children);
+
+            let currentPage = 0;
+            let slidesPerPage = getSlidesPerPage();
+            let totalPages = Math.ceil(slides.length / slidesPerPage);
+
+            // Create dots
+            function createDots() {
+                dotsContainer.innerHTML = "";
+                for (let i = 0; i < totalPages; i++) {
+                    const dot = document.createElement("span");
+                    if (i === 0) dot.classList.add("active");
+                    dotsContainer.appendChild(dot);
+                }
+            }
+            createDots();
+
+            function updateSlider() {
+                const slideWidth = slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(slides[0]).marginRight) + parseFloat(getComputedStyle(slides[0]).marginLeft);
+                track.style.transform = `translateX(-${currentPage * slideWidth * slidesPerPage}px)`;
+
+                dotsContainer.querySelectorAll("span").forEach((dot, idx) => {
+                    dot.classList.toggle("active", idx === currentPage);
+                });
+            }
+
+            nextButton.addEventListener("click", () => {
+                if (currentPage < totalPages - 1) {
+                    currentPage++;
+                    updateSlider();
+                }
+            });
+
+            prevButton.addEventListener("click", () => {
+                if (currentPage > 0) {
+                    currentPage--;
+                    updateSlider();
+                }
+            });
+
+            window.addEventListener("resize", () => {
+                slidesPerPage = getSlidesPerPage();
+                totalPages = Math.ceil(slides.length / slidesPerPage);
+                currentPage = 0;
+                createDots();
+                updateSlider();
+            });
+
+            function getSlidesPerPage() {
+                const width = window.innerWidth;
+                if (width >= 1024) return 3;
+                if (width >= 600) return 2;
+                return 1;
+            }
+        });
+    </script>
+
+</body>
+
+</html>
